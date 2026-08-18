@@ -1,0 +1,785 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cristian Rojas | Bienestar y Emprendimiento FWP</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                    },
+                    colors: {
+                        fwp: {
+                            dark: '#0B0F19',
+                            card: '#131A2B',
+                            accent: '#38BDF8',
+                            emerald: '#10B981',
+                            gold: '#F59E0B',
+                            light: '#F8FAFC'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Custom animations & polish */
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: #0B0F19;
+            color: #F8FAFC;
+        }
+        .glass-panel {
+            background: rgba(19, 26, 43, 0.7);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+        .glass-button {
+            background: linear-gradient(135deg, #38BDF8 0%, #0284C7 100%);
+            transition: all 0.3s ease;
+        }
+        .glass-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px -5px rgba(56, 189, 248, 0.4);
+        }
+        .whatsapp-float {
+            animation: pulse-glow 2s infinite;
+        }
+        @keyframes pulse-glow {
+            0% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.4); }
+            70% { box-shadow: 0 0 0 15px rgba(16, 185, 129, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
+        }
+    </style>
+</head>
+<body class="bg-fwp-dark text-fwp-light antialiased selection:bg-sky-500 selection:text-white">
+
+    <!-- Header -->
+    <header class="fixed top-0 left-0 right-0 z-50 glass-panel border-b border-white/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+            <div class="flex items-center space-x-3">
+                <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-sky-400 to-emerald-400 flex items-center justify-center font-bold text-fwp-dark text-xl shadow-lg">
+                    CR
+                </div>
+                <div>
+                    <span class="block font-bold text-base sm:text-lg tracking-tight text-white">Cristian Rojas</span>
+                    <span class="block text-xs text-slate-400 font-medium">Bienestar y Emprendimiento FWP</span>
+                </div>
+            </div>
+            
+            <nav class="hidden md:flex items-center space-x-8 text-sm font-medium text-slate-300">
+                <a href="#propuesta" class="hover:text-sky-400 transition-colors">Propuesta</a>
+                <a href="#productos" class="hover:text-sky-400 transition-colors">Productos FWP</a>
+                <a href="#beneficios" class="hover:text-sky-400 transition-colors">Beneficios</a>
+                <a href="#emprendimiento" class="hover:text-sky-400 transition-colors">Emprendimiento</a>
+                <a href="#testimonios" class="hover:text-sky-400 transition-colors">Testimonios</a>
+            </nav>
+
+            <div class="flex items-center space-x-4">
+                <a href="https://wa.me/56995414090?text=Hola%20Cristian,%20me%20gustar%C3%ADa%20recibir%20orientaci%C3%B3n%20personalizada%20sobre%20las%20alternativas%20FWP." target="_blank" rel="noopener noreferrer" class="hidden sm:inline-flex items-center space-x-2 bg-emerald-600 hover:bg-emerald-500 text-white px-5 py-2.5 rounded-xl font-medium text-sm transition-all shadow-lg shadow-emerald-900/20">
+                    <i class="fa-brands fa-whatsapp text-lg"></i>
+                    <span>Hablar por WhatsApp</span>
+                </a>
+                <!-- Mobile menu button -->
+                <button id="menu-btn" class="md:hidden text-slate-300 hover:text-white p-2">
+                    <i class="fa-solid fa-bars text-xl"></i>
+                </button>
+            </div>
+        </div>
+        <!-- Mobile Navigation Menu -->
+        <div id="mobile-menu" class="hidden md:hidden glass-panel border-b border-white/10 px-6 py-4 space-y-3">
+            <a href="#propuesta" class="block text-slate-300 hover:text-white py-1">Propuesta</a>
+            <a href="#productos" class="block text-slate-300 hover:text-white py-1">Productos FWP</a>
+            <a href="#beneficios" class="block text-slate-300 hover:text-white py-1">Beneficios</a>
+            <a href="#emprendimiento" class="block text-slate-300 hover:text-white py-1">Emprendimiento</a>
+            <a href="#testimonios" class="block text-slate-300 hover:text-white py-1">Testimonios</a>
+            <a href="https://wa.me/56995414090?text=Hola%20Cristian,%20me%20gustar%C3%ADa%20recibir%20orientaci%C3%B3n%20personalizada%20sobre%20las%20alternativas%20FWP." target="_blank" rel="noopener noreferrer" class="flex items-center justify-center space-x-2 w-full bg-emerald-600 text-white py-3 rounded-xl font-medium text-sm mt-2">
+                <i class="fa-brands fa-whatsapp text-lg"></i>
+                <span>Hablar por WhatsApp</span>
+            </a>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="relative pt-32 pb-20 md:pt-40 md:pb-32 overflow-hidden">
+        <div class="absolute inset-0 bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-sky-900/20 via-fwp-dark to-fwp-dark pointer-events-none"></div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
+                    <div class="inline-flex items-center space-x-2 px-3.5 py-1.5 rounded-full bg-sky-500/10 border border-sky-500/20 text-sky-400 text-xs font-semibold tracking-wide uppercase">
+                        <i class="fa-solid fa-sparkles text-xs"></i>
+                        <span>Distribuidor y Embajador Independiente FWP</span>
+                    </div>
+                    <h1 class="text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-white leading-[1.1]">
+                        Tu bienestar comienza con una decisión.
+                    </h1>
+                    <p class="text-lg sm:text-xl text-slate-300 max-w-2xl mx-auto lg:mx-0 font-normal leading-relaxed">
+                        Conoce las alternativas FWP y descubre cuál puede complementar mejor tu estilo de vida mediante una orientación cercana y personalizada.
+                    </p>
+                    <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-4">
+                        <a href="https://wa.me/56995414090?text=Hola%20Cristian,%20me%20gustar%C3%ADa%20recibir%20orientaci%C3%B3n%20personalizada%20sobre%20las%20alternativas%20FWP." target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto inline-flex items-center justify-center space-x-3 bg-emerald-600 hover:bg-emerald-500 text-white px-8 py-4 rounded-xl font-semibold text-base transition-all shadow-xl shadow-emerald-900/30">
+                            <i class="fa-brands fa-whatsapp text-2xl"></i>
+                            <span>Hablar por WhatsApp</span>
+                        </a>
+                        <a href="#productos" class="w-full sm:w-auto inline-flex items-center justify-center space-x-2 glass-panel hover:bg-white/10 text-white px-8 py-4 rounded-xl font-semibold text-base transition-all border border-white/15">
+                            <span>Conocer productos</span>
+                            <i class="fa-solid fa-arrow-down text-xs text-sky-400"></i>
+                        </a>
+                    </div>
+                    <!-- Trust badge small -->
+                    <div class="pt-6 flex items-center justify-center lg:justify-start space-x-6 text-xs text-slate-400">
+                        <div class="flex items-center space-x-2">
+                            <i class="fa-solid fa-circle-check text-emerald-400"></i>
+                            <span>Orientación 1 a 1</span>
+                        </div>
+                        <div class="flex items-center space-x-2">
+                            <i class="fa-solid fa-circle-check text-emerald-400"></i>
+                            <span>Sin compromisos de compra</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Hero Visual / Composition -->
+                <div class="lg:col-span-5 relative">
+                    <div class="relative mx-auto max-w-md lg:max-w-none">
+                        <div class="absolute -inset-1 bg-gradient-to-r from-sky-500 to-emerald-500 rounded-3xl blur-xl opacity-30 animate-pulse"></div>
+                        <div class="relative glass-panel p-8 rounded-3xl border border-white/10 shadow-2xl space-y-6">
+                            <div class="flex items-center space-x-4 border-b border-white/10 pb-4">
+                                <div class="w-12 h-12 rounded-2xl bg-sky-500/20 flex items-center justify-center text-sky-400 text-xl font-bold">
+                                    <i class="fa-solid fa-hand-holding-heart"></i>
+                                </div>
+                                <div>
+                                    <h3 class="font-semibold text-white">Atención Humana y Cercana</h3>
+                                    <p class="text-xs text-slate-400">Asesoría directa con Cristian Rojas</p>
+                                </div>
+                            </div>
+                            <div class="space-y-4">
+                                <div class="flex items-start space-x-3 text-sm">
+                                    <div class="w-6 h-6 rounded-full bg-emerald-500/20 text-emerald-400 flex items-center justify-center flex-shrink-0 mt-0.5">
+                                        <i class="fa-solid fa-check text-xs"></i>
+                                    </div>
+                                    <p class="text-slate-300">Comprendemos primero tus metas antes de sugerir cualquier alternativa.</p>
+                                </div>
+                                <div class="flex items-start space-x-3 text-sm">
+                                    <div class="w-6 h-6 rounded-full bg-emerald-500/20 text-emerald-400 flex items-center justify-center flex-shrink-0 mt-0.5">
+                                        <i class="fa-solid fa-check text-xs"></i>
+                                    </div>
+                                    <p class="text-slate-300">Soluciones especializadas en bienestar, energía y nutrición.</p>
+                                </div>
+                                <div class="flex items-start space-x-3 text-sm">
+                                    <div class="w-6 h-6 rounded-full bg-emerald-500/20 text-emerald-400 flex items-center justify-center flex-shrink-0 mt-0.5">
+                                        <i class="fa-solid fa-check text-xs"></i>
+                                    </div>
+                                    <p class="text-slate-300">Acompañamiento continuo durante todo tu proceso.</p>
+                                </div>
+                            </div>
+                            <div class="pt-2">
+                                <a href="https://wa.me/56995414090?text=Hola%20Cristian,%20quisiera%20conversar%20sobre%20mis%20objetivos%20de%20bienestar." target="_blank" rel="noopener noreferrer" class="w-full block text-center bg-white/10 hover:bg-white/15 text-white py-3 rounded-xl text-sm font-medium transition-colors border border-white/10">
+                                    Iniciar conversación ahora
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Value Proposition -->
+    <section id="propuesta" class="py-20 bg-slate-900/50 border-y border-white/5">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-8">
+            <div class="inline-flex items-center space-x-2 px-3.5 py-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 text-xs font-semibold tracking-wide uppercase">
+                <span>Filosofía de Acompañamiento</span>
+            </div>
+            <h2 class="text-3xl sm:text-4xl font-bold tracking-tight text-white">
+                Más que productos, una guía adaptada a ti
+            </h2>
+            <p class="text-lg text-slate-300 leading-relaxed max-w-3xl mx-auto">
+                Nuestra propuesta no consiste simplemente en vender productos, sino en comprender primero lo que busca cada persona y orientarla hacia una alternativa que tenga sentido para sus objetivos personales.
+            </p>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 pt-6">
+                <div class="glass-panel p-6 rounded-2xl text-left space-y-3">
+                    <div class="w-10 h-10 rounded-xl bg-sky-500/20 text-sky-400 flex items-center justify-center font-bold">
+                        <i class="fa-solid fa-comments"></i>
+                    </div>
+                    <h3 class="font-semibold text-white text-lg">1. Conversación Inicial</h3>
+                    <p class="text-slate-400 text-sm leading-relaxed">Conversamos por WhatsApp para conocer tus hábitos, necesidades y qué buscas lograr en tu día a día.</p>
+                </div>
+                <div class="glass-panel p-6 rounded-2xl text-left space-y-3">
+                    <div class="w-10 h-10 rounded-xl bg-emerald-500/20 text-emerald-400 flex items-center justify-center font-bold">
+                        <i class="fa-solid fa-compass"></i>
+                    </div>
+                    <h3 class="font-semibold text-white text-lg">2. Orientación Experta</h3>
+                    <p class="text-slate-400 text-sm leading-relaxed">Te presento las alternativas FWP que mejor se ajustan a tu estilo de vida sin presión de compra.</p>
+                </div>
+                <div class="glass-panel p-6 rounded-2xl text-left space-y-3">
+                    <div class="w-10 h-10 rounded-xl bg-amber-500/20 text-amber-400 flex items-center justify-center font-bold">
+                        <i class="fa-solid fa-seedling"></i>
+                    </div>
+                    <h3 class="font-semibold text-white text-lg">3. Acompañamiento</h3>
+                    <p class="text-slate-400 text-sm leading-relaxed">Te acompaño durante todo el proceso para resolver tus dudas y ayudarte a mantener tus propósitos.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FWP Products -->
+    <section id="productos" class="py-24 relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-16">
+            <div class="text-center max-w-3xl mx-auto space-y-4">
+                <div class="inline-flex items-center space-x-2 px-3.5 py-1.5 rounded-full bg-sky-500/10 border border-sky-500/20 text-sky-400 text-xs font-semibold tracking-wide uppercase">
+                    <span>Línea FWP</span>
+                </div>
+                <h2 class="text-3xl sm:text-4xl font-bold tracking-tight text-white">
+                    Alternativas de bienestar FWP
+                </h2>
+                <p class="text-slate-300 text-base sm:text-lg">
+                    Conoce nuestras principales alternativas diseñadas para complementar tu rutina diaria. Escríbeme para orientarte sobre cuál elegir.
+                </p>
+            </div>
+
+            <!-- Products Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                
+                <!-- Product 1: Renova+ -->
+                <div class="glass-panel rounded-3xl p-6 flex flex-col justify-between border border-white/10 hover:border-sky-500/40 transition-all duration-300 group">
+                    <div class="space-y-4">
+                        <div class="aspect-square rounded-2xl bg-gradient-to-br from-slate-800 to-slate-900 flex items-center justify-center relative overflow-hidden border border-white/5">
+                            <div class="absolute inset-0 bg-sky-500/5 group-hover:bg-sky-500/10 transition-colors"></div>
+                            <!-- Placeholder Product Graphic -->
+                            <div class="text-center p-6 space-y-2">
+                                <div class="w-16 h-16 mx-auto rounded-full bg-sky-500/20 text-sky-400 flex items-center justify-center text-2xl font-bold mb-2">
+                                    <i class="fa-solid fa-shield-heart"></i>
+                                </div>
+                                <span class="text-xs tracking-wider uppercase text-sky-400 font-bold block">FWP Original</span>
+                                <h3 class="text-xl font-bold text-white">Renova+</h3>
+                            </div>
+                        </div>
+                        <div class="space-y-2">
+                            <div class="inline-block px-2.5 py-1 rounded-lg bg-sky-500/10 text-sky-300 text-xs font-medium">
+                                Enfoque: Bienestar y Vitalidad
+                            </div>
+                            <p class="text-slate-300 text-sm leading-relaxed">
+                                Alternativa formulada para integrar en tu rutina diaria y potenciar tu bienestar integral de manera equilibrada.
+                            </p>
+                        </div>
+                    </div>
+                    <div class="pt-6 mt-6 border-t border-white/10">
+                        <a href="https://wa.me/56995414090?text=Hola%20Cristian,%20me%20interesa%20consultar%20sobre%20Renova+." target="_blank" rel="noopener noreferrer" class="w-full flex items-center justify-center space-x-2 bg-emerald-600/90 hover:bg-emerald-600 text-white py-3 rounded-xl font-medium text-sm transition-all shadow-md">
+                            <i class="fa-brands fa-whatsapp text-lg"></i>
+                            <span>Consultar por WhatsApp</span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Product 2: 24Burn -->
+                <div class="glass-panel rounded-3xl p-6 flex flex-col justify-between border border-white/10 hover:border-sky-500/40 transition-all duration-300 group">
+                    <div class="space-y-4">
+                        <div class="aspect-square rounded-2xl bg-gradient-to-br from-slate-800 to-slate-900 flex items-center justify-center relative overflow-hidden border border-white/5">
+                            <div class="absolute inset-0 bg-amber-500/5 group-hover:bg-amber-500/10 transition-colors"></div>
+                            <!-- Placeholder Product Graphic -->
+                            <div class="text-center p-6 space-y-2">
+                                <div class="w-16 h-16 mx-auto rounded-full bg-amber-500/20 text-amber-400 flex items-center justify-center text-2xl font-bold mb-2">
+                                    <i class="fa-solid fa-fire"></i>
+                                </div>
+                                <span class="text-xs tracking-wider uppercase text-amber-400 font-bold block">FWP Original</span>
+                                <h3 class="text-xl font-bold text-white">24Burn</h3>
+                            </div>
+                        </div>
+                        <div class="space-y-2">
+                            <div class="inline-block px-2.5 py-1 rounded-lg bg-amber-500/10 text-amber-300 text-xs font-medium">
+                                Enfoque: Energía y Actividad
+                            </div>
+                            <p class="text-slate-300 text-sm leading-relaxed">
+                                Apoyo complementario para acompañar tus jornadas activas y ayudarte a mantener el ritmo que necesitas cada día.
+                            </p>
+                        </div>
+                    </div>
+                    <div class="pt-6 mt-6 border-t border-white/10">
+                        <a href="https://wa.me/56995414090?text=Hola%20Cristian,%20me%20interesa%20consultar%20sobre%2024Burn." target="_blank" rel="noopener noreferrer" class="w-full flex items-center justify-center space-x-2 bg-emerald-600/90 hover:bg-emerald-600 text-white py-3 rounded-xl font-medium text-sm transition-all shadow-md">
+                            <i class="fa-brands fa-whatsapp text-lg"></i>
+                            <span>Consultar por WhatsApp</span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Product 3: Liv -->
+                <div class="glass-panel rounded-3xl p-6 flex flex-col justify-between border border-white/10 hover:border-sky-500/40 transition-all duration-300 group">
+                    <div class="space-y-4">
+                        <div class="aspect-square rounded-2xl bg-gradient-to-br from-slate-800 to-slate-900 flex items-center justify-center relative overflow-hidden border border-white/5">
+                            <div class="absolute inset-0 bg-emerald-500/5 group-hover:bg-emerald-500/10 transition-colors"></div>
+                            <!-- Placeholder Product Graphic -->
+                            <div class="text-center p-6 space-y-2">
+                                <div class="w-16 h-16 mx-auto rounded-full bg-emerald-500/20 text-emerald-400 flex items-center justify-center text-2xl font-bold mb-2">
+                                    <i class="fa-solid fa-leaf"></i>
+                                </div>
+                                <span class="text-xs tracking-wider uppercase text-emerald-400 font-bold block">FWP Original</span>
+                                <h3 class="text-xl font-bold text-white">Liv</h3>
+                            </div>
+                        </div>
+                        <div class="space-y-2">
+                            <div class="inline-block px-2.5 py-1 rounded-lg bg-emerald-500/10 text-emerald-300 text-xs font-medium">
+                                Enfoque: Nutrición y Cuidado
+                            </div>
+                            <p class="text-slate-300 text-sm leading-relaxed">
+                                Diseñado para integrarse en tu alimentación diaria con un enfoque enfocado en el equilibrio y cuidado personal.
+                            </p>
+                        </div>
+                    </div>
+                    <div class="pt-6 mt-6 border-t border-white/10">
+                        <a href="https://wa.me/56995414090?text=Hola%20Cristian,%20me%20interesa%20consultar%20sobre%20Liv." target="_blank" rel="noopener noreferrer" class="w-full flex items-center justify-center space-x-2 bg-emerald-600/90 hover:bg-emerald-600 text-white py-3 rounded-xl font-medium text-sm transition-all shadow-md">
+                            <i class="fa-brands fa-whatsapp text-lg"></i>
+                            <span>Consultar por WhatsApp</span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Product 4: EBoost -->
+                <div class="glass-panel rounded-3xl p-6 flex flex-col justify-between border border-white/10 hover:border-sky-500/40 transition-all duration-300 group">
+                    <div class="space-y-4">
+                        <div class="aspect-square rounded-2xl bg-gradient-to-br from-slate-800 to-slate-900 flex items-center justify-center relative overflow-hidden border border-white/5">
+                            <div class="absolute inset-0 bg-indigo-500/5 group-hover:bg-indigo-500/10 transition-colors"></div>
+                            <!-- Placeholder Product Graphic -->
+                            <div class="text-center p-6 space-y-2">
+                                <div class="w-16 h-16 mx-auto rounded-full bg-indigo-500/20 text-indigo-400 flex items-center justify-center text-2xl font-bold mb-2">
+                                    <i class="fa-solid fa-bolt"></i>
+                                </div>
+                                <span class="text-xs tracking-wider uppercase text-indigo-400 font-bold block">FWP Original</span>
+                                <h3 class="text-xl font-bold text-white">EBoost</h3>
+                            </div>
+                        </div>
+                        <div class="space-y-2">
+                            <div class="inline-block px-2.5 py-1 rounded-lg bg-indigo-500/10 text-indigo-300 text-xs font-medium">
+                                Enfoque: Energía y Rendimiento
+                            </div>
+                            <p class="text-slate-300 text-sm leading-relaxed">
+                                Una alternativa pensada para quienes buscan un impulso extra de energía limpia durante sus actividades diarias.
+                            </p>
+                        </div>
+                    </div>
+                    <div class="pt-6 mt-6 border-t border-white/10">
+                        <a href="https://wa.me/56995414090?text=Hola%20Cristian,%20me%20interesa%20consultar%20sobre%20EBoost." target="_blank" rel="noopener noreferrer" class="w-full flex items-center justify-center space-x-2 bg-emerald-600/90 hover:bg-emerald-600 text-white py-3 rounded-xl font-medium text-sm transition-all shadow-md">
+                            <i class="fa-brands fa-whatsapp text-lg"></i>
+                            <span>Consultar por WhatsApp</span>
+                        </a>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="text-center pt-4">
+                <p class="text-xs text-slate-400 max-w-xl mx-auto">
+                    * Nota aclaratoria: Las alternativas FWP están diseñadas para complementar tu estilo de vida. No se realizan afirmaciones médicas ni diagnósticos clínicos. Conversemos para evaluar qué opción se adapta a ti.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Who is this for? / Profiles & Needs -->
+    <section class="py-20 bg-slate-900/50 border-y border-white/5">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-16">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                
+                <!-- Left: Profiles -->
+                <div class="space-y-6">
+                    <div class="inline-flex items-center space-x-2 px-3.5 py-1.5 rounded-full bg-sky-500/10 border border-sky-500/20 text-sky-400 text-xs font-semibold tracking-wide uppercase">
+                        <span>¿En qué puedo ayudarte?</span>
+                    </div>
+                    <h2 class="text-3xl sm:text-4xl font-bold tracking-tight text-white">
+                        Perfiles orientados a resultados y bienestar real
+                    </h2>
+                    <p class="text-slate-300 text-base">
+                        Trabajo de manera cercana con personas que buscan un cambio positivo y estructurado en su día a día.
+                    </p>
+                    
+                    <div class="space-y-3 pt-2">
+                        <div class="glass-panel p-4 rounded-xl flex items-center space-x-4 border border-white/10">
+                            <div class="w-8 h-8 rounded-lg bg-emerald-500/20 text-emerald-400 flex items-center justify-center font-bold flex-shrink-0">
+                                <i class="fa-solid fa-user-check text-sm"></i>
+                            </div>
+                            <span class="text-slate-200 text-sm font-medium">Personas que quieren mejorar sus hábitos de bienestar.</span>
+                        </div>
+                        <div class="glass-panel p-4 rounded-xl flex items-center space-x-4 border border-white/10">
+                            <div class="w-8 h-8 rounded-lg bg-sky-500/20 text-sky-400 flex items-center justify-center font-bold flex-shrink-0">
+                                <i class="fa-solid fa-battery-full text-sm"></i>
+                            </div>
+                            <span class="text-slate-200 text-sm font-medium">Personas que buscan sentirse con más energía.</span>
+                        </div>
+                        <div class="glass-panel p-4 rounded-xl flex items-center space-x-4 border border-white/10">
+                            <div class="w-8 h-8 rounded-lg bg-amber-500/20 text-amber-400 flex items-center justify-center font-bold flex-shrink-0">
+                                <i class="fa-solid fa-heart text-sm"></i>
+                            </div>
+                            <span class="text-slate-200 text-sm font-medium">Personas interesadas en cuidar su apariencia y vitalidad.</span>
+                        </div>
+                        <div class="glass-panel p-4 rounded-xl flex items-center space-x-4 border border-white/10">
+                            <div class="w-8 h-8 rounded-lg bg-indigo-500/20 text-indigo-400 flex items-center justify-center font-bold flex-shrink-0">
+                                <i class="fa-solid fa-utensils text-sm"></i>
+                            </div>
+                            <span class="text-slate-200 text-sm font-medium">Personas que quieren complementar su alimentación.</span>
+                        </div>
+                        <div class="glass-panel p-4 rounded-xl flex items-center space-x-4 border border-white/10">
+                            <div class="w-8 h-8 rounded-lg bg-purple-500/20 text-purple-400 flex items-center justify-center font-bold flex-shrink-0">
+                                <i class="fa-solid fa-boxes-stacked text-sm"></i>
+                            </div>
+                            <span class="text-slate-200 text-sm font-medium">Personas que desean conocer alternativas de productos de bienestar.</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right: Empathetic Problems / Needs -->
+                <div class="glass-panel p-8 sm:p-10 rounded-3xl border border-white/10 space-y-6">
+                    <div class="inline-flex items-center space-x-2 px-3.5 py-1.5 rounded-full bg-amber-500/10 border border-amber-500/20 text-amber-400 text-xs font-semibold tracking-wide uppercase">
+                        <span>Situaciones comunes</span>
+                    </div>
+                    <h3 class="text-2xl font-bold text-white">¿Te identificas con alguna de estas situaciones?</h3>
+                    <p class="text-slate-300 text-sm leading-relaxed">
+                        Entendemos que el ritmo de vida actual presenta desafíos diarios. No estás solo en el proceso de buscar soluciones prácticas.
+                    </p>
+                    
+                    <div class="space-y-4 pt-2">
+                        <div class="flex items-start space-x-3">
+                            <div class="w-6 h-6 rounded-full bg-amber-500/20 text-amber-400 flex items-center justify-center flex-shrink-0 mt-0.5">
+                                <i class="fa-solid fa-clock text-xs"></i>
+                            </div>
+                            <p class="text-slate-300 text-sm"><strong class="text-white">Falta de tiempo</strong> para cuidar el bienestar personal debido al trabajo y las obligaciones.</p>
+                        </div>
+                        <div class="flex items-start space-x-3">
+                            <div class="w-6 h-6 rounded-full bg-amber-500/20 text-amber-400 flex items-center justify-center flex-shrink-0 mt-0.5">
+                                <i class="fa-solid fa-stairs text-xs"></i>
+                            </div>
+                            <p class="text-slate-300 text-sm"><strong class="text-white">Dificultad para mantener buenos hábitos</strong> de forma constante a lo largo del tiempo.</p>
+                        </div>
+                        <div class="flex items-start space-x-3">
+                            <div class="w-6 h-6 rounded-full bg-amber-500/20 text-amber-400 flex items-center justify-center flex-shrink-0 mt-0.5">
+                                <i class="fa-solid fa-face-smile text-xs"></i>
+                            </div>
+                            <p class="text-slate-300 text-sm"><strong class="text-white">Preocupación por la apariencia</strong> y el deseo de sentirte bien contigo mismo(a).</p>
+                        </div>
+                        <div class="flex items-start space-x-3">
+                            <div class="w-6 h-6 rounded-full bg-amber-500/20 text-amber-400 flex items-center justify-center flex-shrink-0 mt-0.5">
+                                <i class="fa-solid fa-question text-xs"></i>
+                            </div>
+                            <p class="text-slate-300 text-sm"><strong class="text-white">No saber qué alternativa elegir</strong> entre tantas opciones disponibles en el mercado.</p>
+                        </div>
+                    </div>
+
+                    <div class="pt-4 border-t border-white/10">
+                        <a href="https://wa.me/56995414090?text=Hola%20Cristian,%20me%20identifico%20con%20algunas%20de%20estas%20situaciones%20y%20me%20gustar%C3%ADa%20conversar." target="_blank" rel="noopener noreferrer" class="w-full inline-flex items-center justify-center space-x-2 bg-emerald-600 hover:bg-emerald-500 text-white py-3 rounded-xl font-medium text-sm transition-all shadow-md">
+                            <i class="fa-brands fa-whatsapp text-lg"></i>
+                            <span>Cuéntame tu caso por WhatsApp</span>
+                        </a>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Benefits of working with Cristian -->
+    <section id="beneficios" class="py-24">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-16">
+            <div class="text-center max-w-3xl mx-auto space-y-4">
+                <div class="inline-flex items-center space-x-2 px-3.5 py-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 text-xs font-semibold tracking-wide uppercase">
+                    <span>¿Por qué elegir esta asesoría?</span>
+                </div>
+                <h2 class="text-3xl sm:text-4xl font-bold tracking-tight text-white">
+                    Beneficios de trabajar con Cristian
+                </h2>
+                <p class="text-slate-300 text-base sm:text-lg">
+                    Un enfoque centrado en las personas, la transparencia y el acompañamiento humano.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Benefit 1 -->
+                <div class="glass-panel p-8 rounded-3xl border border-white/10 space-y-4 hover:border-emerald-500/40 transition-all">
+                    <div class="w-12 h-12 rounded-2xl bg-emerald-500/20 text-emerald-400 flex items-center justify-center text-xl font-bold">
+                        <i class="fa-solid fa-user-gear"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-white">Orientación personalizada</h3>
+                    <p class="text-slate-300 text-sm leading-relaxed">
+                        Te ayudo a identificar qué alternativa puede ajustarse mejor a tus objetivos y necesidades específicas.
+                    </p>
+                </div>
+
+                <!-- Benefit 2 -->
+                <div class="glass-panel p-8 rounded-3xl border border-white/10 space-y-4 hover:border-sky-500/40 transition-all">
+                    <div class="w-12 h-12 rounded-2xl bg-sky-500/20 text-sky-400 flex items-center justify-center text-xl font-bold">
+                        <i class="fa-solid fa-boxes-packing"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-white">Productos especializados</h3>
+                    <p class="text-slate-300 text-sm leading-relaxed">
+                        Conoce distintas alternativas FWP enfocadas en bienestar, energía, nutrición y cuidado personal.
+                    </p>
+                </div>
+
+                <!-- Benefit 3 -->
+                <div class="glass-panel p-8 rounded-3xl border border-white/10 space-y-4 hover:border-amber-500/40 transition-all">
+                    <div class="w-12 h-12 rounded-2xl bg-amber-500/20 text-amber-400 flex items-center justify-center text-xl font-bold">
+                        <i class="fa-solid fa-handshake-angle"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-white">Acompañamiento</h3>
+                    <p class="text-slate-300 text-sm leading-relaxed">
+                        No se trata solamente de vender un producto. Busco acompañarte durante el proceso y resolver tus dudas en todo momento.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- What Makes Cristian Different -->
+    <section class="py-20 bg-slate-900/50 border-y border-white/5">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="glass-panel p-8 sm:p-12 rounded-3xl border border-white/10 space-y-8 relative overflow-hidden">
+                <div class="absolute top-0 right-0 w-64 h-64 bg-sky-500/10 rounded-full blur-3xl pointer-events-none"></div>
+                <div class="space-y-4 text-center sm:text-left">
+                    <div class="inline-flex items-center space-x-2 px-3.5 py-1.5 rounded-full bg-sky-500/10 border border-sky-500/20 text-sky-400 text-xs font-semibold tracking-wide uppercase">
+                        <span>Compromiso de Marca</span>
+                    </div>
+                    <h2 class="text-2xl sm:text-3xl font-bold text-white">¿Qué me hace diferente?</h2>
+                </div>
+                <div class="space-y-6 text-slate-300 text-base sm:text-lg leading-relaxed">
+                    <blockquote class="border-l-4 border-sky-500 pl-4 italic text-white font-medium">
+                        “No quiero venderte algo simplemente por vender. Primero busco entender qué estás buscando y orientarte hacia una alternativa que tenga sentido para ti.”
+                    </blockquote>
+                    <p>
+                        Además, en mi rol como distribuidor y embajador FWP, combino experiencia comercial con herramientas digitales y educación en inteligencia artificial para desarrollar una atención más personalizada, rápida y cercana.
+                    </p>
+                </div>
+                <div class="pt-2 flex justify-center sm:justify-start">
+                    <a href="https://wa.me/56995414090?text=Hola%20Cristian,%20me%20gustar%C3%ADa%20recibir%20tu%20orientaci%C3%B3n%20personalizada." target="_blank" rel="noopener noreferrer" class="inline-flex items-center space-x-3 bg-emerald-600 hover:bg-emerald-500 text-white px-8 py-3.5 rounded-xl font-medium text-sm transition-all shadow-lg">
+                        <i class="fa-brands fa-whatsapp text-lg"></i>
+                        <span>Conversar con Cristian</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Entrepreneurship Section -->
+    <section id="emprendimiento" class="py-24">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="glass-panel p-8 sm:p-12 rounded-3xl border border-white/10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                <div class="lg:col-span-8 space-y-6">
+                    <div class="inline-flex items-center space-x-2 px-3.5 py-1.5 rounded-full bg-amber-500/10 border border-amber-500/20 text-amber-400 text-xs font-semibold tracking-wide uppercase">
+                        <span>Oportunidad de Negocio</span>
+                    </div>
+                    <h2 class="text-3xl sm:text-4xl font-bold tracking-tight text-white">
+                        ¿Buscas una alternativa para generar ingresos adicionales?
+                    </h2>
+                    <p class="text-slate-300 text-base leading-relaxed max-w-2xl">
+                        Existe la posibilidad de conocer el modelo de distribución FWP y recibir acompañamiento para comenzar tu propio emprendimiento en el sector del bienestar.
+                    </p>
+                    <div class="flex flex-wrap gap-4 text-sm text-slate-300">
+                        <div class="flex items-center space-x-2">
+                            <i class="fa-solid fa-check text-emerald-400"></i>
+                            <span>Modelo de distribución</span>
+                        </div>
+                        <div class="flex items-center space-x-2">
+                            <i class="fa-solid fa-check text-emerald-400"></i>
+                            <span>Acompañamiento continuo</span>
+                        </div>
+                        <div class="flex items-center space-x-2">
+                            <i class="fa-solid fa-check text-emerald-400"></i>
+                            <span>Herramientas digitales</span>
+                        </div>
+                    </div>
+                    <div class="text-xs text-slate-400 italic">
+                        * Nota: No prometemos ingresos específicos, libertad financiera, resultados garantizados ni éxito económico automático. Todo emprendimiento requiere dedicación y esfuerzo personal.
+                    </div>
+                </div>
+                <div class="lg:col-span-4 flex justify-center lg:justify-end">
+                    <a href="https://wa.me/56995414090?text=Hola%20Cristian,%20estoy%20interesado%20en%20conocer%20el%20modelo%20de%20emprendimiento%20y%20distribuci%C3%B3n%20FWP." target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto inline-flex items-center justify-center space-x-2 bg-sky-600 hover:bg-sky-500 text-white px-8 py-4 rounded-xl font-semibold text-base transition-all shadow-xl shadow-sky-900/30 text-center">
+                        <i class="fa-brands fa-whatsapp text-xl"></i>
+                        <span>Quiero conocer el emprendimiento</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section id="testimonios" class="py-20 bg-slate-900/50 border-y border-white/5">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
+            <div class="text-center max-w-3xl mx-auto space-y-4">
+                <div class="inline-flex items-center space-x-2 px-3.5 py-1.5 rounded-full bg-sky-500/10 border border-sky-500/20 text-sky-400 text-xs font-semibold tracking-wide uppercase">
+                    <span>Experiencias Reales</span>
+                </div>
+                <h2 class="text-3xl sm:text-4xl font-bold tracking-tight text-white">
+                    Lo que dicen quienes han conversado con nosotros
+                </h2>
+                <p class="text-slate-300 text-base">
+                    Espacio dedicado a compartir testimonios reales de nuestra comunidad.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-4xl mx-auto">
+                <!-- Testimonial Placeholder 1 -->
+                <div class="glass-panel p-8 rounded-3xl border border-white/10 space-y-4 flex flex-col justify-between">
+                    <div class="space-y-3">
+                        <div class="flex text-amber-400 space-x-1 text-sm">
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                        </div>
+                        <p class="text-slate-300 italic text-sm leading-relaxed">
+                            “Aquí irá un testimonio real de un cliente que recibió orientación y acompañamiento personalizado.”
+                        </p>
+                    </div>
+                    <div class="pt-4 border-t border-white/10 flex items-center space-x-3">
+                        <div class="w-10 h-10 rounded-full bg-slate-800 flex items-center justify-center font-bold text-slate-400 text-sm">
+                            <i class="fa-solid fa-user"></i>
+                        </div>
+                        <div>
+                            <span class="block font-semibold text-white text-sm">Cliente FWP</span>
+                            <span class="block text-xs text-slate-400">Orientación de Bienestar</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Testimonial Placeholder 2 -->
+                <div class="glass-panel p-8 rounded-3xl border border-white/10 space-y-4 flex flex-col justify-between">
+                    <div class="space-y-3">
+                        <div class="flex text-amber-400 space-x-1 text-sm">
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                        </div>
+                        <p class="text-slate-300 italic text-sm leading-relaxed">
+                            “Aquí irá un testimonio real sobre el modelo de emprendimiento y el apoyo recibido durante el proceso.”
+                        </p>
+                    </div>
+                    <div class="pt-4 border-t border-white/10 flex items-center space-x-3">
+                        <div class="w-10 h-10 rounded-full bg-slate-800 flex items-center justify-center font-bold text-slate-400 text-sm">
+                            <i class="fa-solid fa-user"></i>
+                        </div>
+                        <div>
+                            <span class="block font-semibold text-white text-sm">Emprendedor FWP</span>
+                            <span class="block text-xs text-slate-400">Modelo de Distribución</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Disclaimer note -->
+            <div class="text-center max-w-2xl mx-auto">
+                <p class="text-xs text-slate-400">
+                    * Las experiencias compartidas corresponden a casos personales y no constituyen una garantía de resultados para todas las personas.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Trust & Final CTA -->
+    <section class="py-24 relative overflow-hidden">
+        <div class="absolute inset-0 bg-gradient-to-b from-fwp-dark via-sky-950/20 to-fwp-dark pointer-events-none"></div>
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10 space-y-8">
+            <div class="glass-panel p-10 sm:p-14 rounded-3xl border border-white/15 space-y-6 shadow-2xl">
+                <div class="inline-flex items-center space-x-2 px-3.5 py-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 text-xs font-semibold tracking-wide uppercase">
+                    <span>Conversemos hoy</span>
+                </div>
+                <h2 class="text-3xl sm:text-5xl font-bold tracking-tight text-white">
+                    ¿No sabes por dónde comenzar?
+                </h2>
+                <p class="text-lg text-slate-300 max-w-2xl mx-auto leading-relaxed">
+                    Cuéntame qué estás buscando y conversemos. Te ayudaré a conocer las alternativas FWP que podrían complementar mejor tus objetivos.
+                </p>
+                <div class="pt-4">
+                    <a href="https://wa.me/56995414090?text=Hola%20Cristian,%20no%20sé%20por%20dónde%20comenzar%20pero%20me%20gustaría%20conversar%20contigo." target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center space-x-3 bg-emerald-600 hover:bg-emerald-500 text-white px-8.5 py-4.5 rounded-2xl font-semibold text-lg transition-all shadow-xl shadow-emerald-900/40">
+                        <i class="fa-brands fa-whatsapp text-2xl"></i>
+                        <span>Hablar con Cristian por WhatsApp</span>
+                    </a>
+                </div>
+                <div class="pt-6 grid grid-cols-2 sm:grid-cols-4 gap-4 text-xs text-slate-400 border-t border-white/10 mt-8">
+                    <div class="flex items-center justify-center space-x-1.5">
+                        <i class="fa-solid fa-check text-emerald-400"></i>
+                        <span>Atención personalizada</span>
+                    </div>
+                    <div class="flex items-center justify-center space-x-1.5">
+                        <i class="fa-solid fa-check text-emerald-400"></i>
+                        <span>Acompañamiento</span>
+                    </div>
+                    <div class="flex items-center justify-center space-x-1.5">
+                        <i class="fa-solid fa-check text-emerald-400"></i>
+                        <span>Orientación previa</span>
+                    </div>
+                    <div class="flex items-center justify-center space-x-1.5">
+                        <i class="fa-solid fa-check text-emerald-400"></i>
+                        <span>Comunicación directa</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-fwp-dark border-t border-white/10 py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+            <div class="flex flex-col md:flex-row items-center justify-between gap-6">
+                <div class="flex items-center space-x-3">
+                    <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-sky-400 to-emerald-400 flex items-center justify-center font-bold text-fwp-dark text-xl">
+                        CR
+                    </div>
+                    <div>
+                        <span class="block font-bold text-white">Cristian Rojas | Bienestar y Emprendimiento FWP</span>
+                        <span class="block text-xs text-slate-400">Distribuidor y embajador independiente de productos FWP</span>
+                    </div>
+                </div>
+                
+                <div class="flex items-center space-x-6">
+                    <a href="https://wa.me/56995414090?text=Hola%20Cristian,%20me%20gustar%C3%ADa%20recibir%20orientaci%C3%B3n." target="_blank" rel="noopener noreferrer" class="inline-flex items-center space-x-2 text-emerald-400 hover:text-emerald-300 font-medium text-sm transition-colors">
+                        <i class="fa-brands fa-whatsapp text-lg"></i>
+                        <span>WhatsApp directo</span>
+                    </a>
+                </div>
+            </div>
+
+            <div class="border-t border-white/5 pt-8 flex flex-col sm:flex-row items-center justify-between text-xs text-slate-500 gap-4">
+                <p>© 2026 Cristian Rojas - FWP. Todos los derechos reservados.</p>
+                <div class="flex space-x-6">
+                    <a href="#" class="hover:text-slate-400 transition-colors">Política de Privacidad</a>
+                    <a href="#" class="hover:text-slate-400 transition-colors">Términos y Condiciones</a>
+                    <a href="#" class="hover:text-slate-400 transition-colors">Aviso Legal</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Floating WhatsApp Button for Mobile -->
+    <a href="https://wa.me/56995414090?text=Hola%20Cristian,%20me%20gustar%C3%ADa%20recibir%20orientaci%C3%B3n%20sobre%20las%20alternativas%20FWP." target="_blank" rel="noopener noreferrer" class="fixed bottom-6 right-6 z-50 bg-emerald-600 hover:bg-emerald-500 text-white w-14 h-14 rounded-full flex items-center justify-center text-2xl shadow-2xl whatsapp-float md:hidden transition-transform hover:scale-105" aria-label="Hablar por WhatsApp">
+        <i class="fa-brands fa-whatsapp"></i>
+    </a>
+
+    <!-- Script for Mobile Menu Toggle -->
+    <script>
+        const menuBtn = document.getElementById('menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+
+        menuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // Close mobile menu when clicking a link
+        mobileMenu.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+            });
+        });
+    </script>
+</body>
+</html>
